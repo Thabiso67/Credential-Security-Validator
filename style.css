@@ -1,91 +1,235 @@
 /* Base */
-body {
-  font-family: Arial, sans-serif;
-  margin: 50px;
-  text-align: center;
-  background-color: #f2f2f2;
+* {
+  box-sizing: border-box;
 }
 
-.card{
-  display: inline-block;
-  padding: 24px;
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #f2f2f2;
+  color: #2c3e50;
+}
+
+.container {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Main card */
+.card {
+  padding: 28px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-  max-width: 560px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   width: 100%;
 }
 
-input, button {
-  padding: 10px;
-  margin: 10px;
-  font-size: 16px;
+/* Password input */
+form {
+  text-align: left;
 }
 
+form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.password-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+input:focus {
+  outline: 2px solid #3498db;
+  border-color: #3498db;
+}
+
+button {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 16px;
+  transition: background-color 0.2s;
+}
+
+button:focus-visible {
+  outline: 3px solid #3498db;
+  outline-offset: 3px;
+}
+
+.toggle-btn {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.toggle-btn:hover {
+  background: #d1d5db;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.check-btn {
+  background: #2980b9;
+  color: white;
+}
+
+.check-btn:hover {
+  background: #21618c;
+}
+
+.clear-btn {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.clear-btn:hover {
+  background: #d1d5db;
+}
+
+/* Result */
 #result {
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 20px;
   min-height: 24px;
 }
 
-/* Strength colors via classes (prevents conflicting inline styles) */
-.strength-none { color: #c0392b; }
-.strength-weak { color: #e67e22; }
-.strength-medium { color: #f1c40f; }
-.strength-strong { color: #27ae60; }
+.strength-none {
+  color: #c0392b;
+}
 
-.criteria{
+.strength-weak {
+  color: #e67e22;
+}
+
+.strength-medium {
+  color: #b7950b;
+}
+
+.strength-strong {
+  color: #27ae60;
+}
+
+/* Criteria checklist */
+.criteria {
   text-align: left;
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
-.criteria h2{
+.criteria h2 {
   font-size: 18px;
-  margin: 10px 0;
+  margin-bottom: 12px;
 }
 
-.criteria ul{
+.criteria ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.criteria li{
+.criteria li {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.criteria li:last-child{
+.criteria li:last-child {
   border-bottom: none;
 }
 
-.criteria .status{
+.criteria .status {
   width: 18px;
-  display: inline-block;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
-.criteria li.met .status{ color: #27ae60; }
-.criteria li.not-met .status{ color: #7f8c8d; }
-.criteria li.met .text{ opacity: 1; }
-.criteria li.not-met .text{ opacity: 0.75; }
-
-.gif{
-  margin-top: 10px;
+.criteria li.met .status {
+  color: #27ae60;
 }
 
-/* Accessibility */
-.sr-only{
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
+.criteria li.not-met .status {
+  color: #7f8c8d;
 }
+
+.criteria li.not-met .text {
+  opacity: 0.7;
+}
+
+/* GIF */
+.gif {
+  margin-top: 15px;
+}
+
+.gif img {
+  max-width: 120px;
+  height: auto;
+}
+
+/* Privacy notice */
+.privacy-notice {
+  font-size: 12px;
+  color: #777;
+  margin-top: 25px;
+  line-height: 1.5;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  body {
+    padding: 25px 12px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .password-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .password-wrapper input {
+    width: 100%;
+  }
+
+  .toggle-btn {
+    width: 100%;
+  }
+}
+
