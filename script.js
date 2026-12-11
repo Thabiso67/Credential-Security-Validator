@@ -1,101 +1,189 @@
 // Elements
 const passwordInput = document.getElementById("password");
+const passwordForm = document.getElementById("passwordForm");
 const checkBtn = document.getElementById("checkBtn");
+const clearBtn = document.getElementById("clearBtn");
+const togglePassword = document.getElementById("togglePassword");
 const result = document.getElementById("result");
 const gifContainer = document.getElementById("gifContainer");
 
-// Criteria list items
+// Criteria elements
 const criteriaEls = {
   length: document.getElementById("c-length"),
   upper: document.getElementById("c-upper"),
   lower: document.getElementById("c-lower"),
   number: document.getElementById("c-number"),
-  special: document.getElementById("c-special"),
+  special: document.getElementById("c-special")
 };
 
+// Password requirements
 const CRITERIA = [
-  { key: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
-  { key: "upper",  label: "Uppercase letter",     test: (pw) => /[A-Z]/.test(pw) },
-  { key: "lower",  label: "Lowercase letter",     test: (pw) => /[a-z]/.test(pw) },
-  { key: "number", label: "Number",              test: (pw) => /\d/.test(pw) },
-  // Special character = non-alphanumeric. Underscore is treated as special by \W? No.
-  // Use an explicit class for clarity.
-  { key: "special",label: "Special character",    test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+  {
+    key: "length",
+    test: pw => pw.length >= 12
+  },
+  {
+    key: "upper",
+    test: pw => /[A-Z]/.test(pw)
+  },
+  {
+    key: "lower",
+    test: pw => /[a-z]/.test(pw)
+  },
+  {
+    key: "number",
+    test: pw => /\d/.test(pw)
+  },
+  {
+    key: "special",
+    test: pw => /[^A-Za-z0-9]/.test(pw)
+  }
 ];
 
+// Evaluate password
 function evaluatePassword(password) {
-  // Empty input
-  if (!password || password.length === 0) {
-    return {
-      strength: "Nothing Entered",
-      met: Object.fromEntries(CRITERIA.map(c => [c.key, false])),
-      score: 0,
-    };
-  }
 
-  // Evaluate criteria
   const met = {};
   let score = 0;
-  for (const c of CRITERIA) {
-    met[c.key] = c.test(password);
-    if (met[c.key]) score += 1;
+
+  for (const criterion of CRITERIA) {
+    met[criterion.key] = criterion.test(password);
+
+    if (met[criterion.key]) {
+      score++;
+    }
   }
 
-  // Strength mapping (same logic as your original, but safer)
-  let strength = "Weak";
-  if (score <= 2) strength = "Weak";
-  else if (score <= 4) strength = "Medium";
-  else strength = "Strong";
+  // Estimate strength using length and criteria
+  let strength;
+
+  if (password.length < 8 || score <= 2) {
+    strength = "Weak";
+  } 
+  else if (
+    password.length >= 12 &&
+    score >= 4
+  ) {
+    strength = "Strong";
+  } 
+  else {
+    strength = "Medium";
+  }
 
   return { strength, met, score };
 }
 
-function setCriterionState(liEl, isMet) {
-  if (!liEl) return;
-  liEl.classList.toggle("met", isMet);
-  liEl.classList.toggle("not-met", !isMet);
+// Update checklist
+function setCriterionState(element, isMet) {
 
-  const status = liEl.querySelector(".status");
-  if (status) status.textContent = isMet ? "✓" : "○";
+  element.classList.toggle("met", isMet);
+  element.classList.toggle("not-met", !isMet);
+
+  const status = element.querySelector(".status");
+
+  status.textContent = isMet ? "✓" : "○";
 }
 
-function updateUI() {
-  const password = passwordInput.value;
-  const { strength, met } = evaluatePassword(password);
+// Reset checklist
+function resetChecklist() {
 
-  // Update result text
-  result.textContent = `Password Strength: ${strength}`;
-
-  // Update color + GIF
-  gifContainer.innerHTML = "";
-  result.className = ""; // reset any previous classes
-
-  if (strength === "Nothing Entered") {
-    result.classList.add("strength-none");
-  } else if (strength === "Weak") {
-    result.classList.add("strength-weak");
-  } else if (strength === "Medium") {
-    result.classList.add("strength-medium");
-  } else {
-    result.classList.add("strength-strong");
-    gifContainer.innerHTML = `
-      <img src="Images/arnold schwarzenegger flexing.gif"
-           alt="Strong Password"
-           width="120" height="120">
-    `;
+  for (const key in criteriaEls) {
+    setCriterionState(criteriaEls[key], false);
   }
+}
+
+// Display results
+function updateUI() {
+
+  const password = passwordInput.value;
+
+  // Handle empty input
+  if (password.length === 0) {
+
+    result.textContent = "Please enter a password.";
+    result.className = "strength-none";
+
+    resetChecklist();
+    gifContainer.replaceChildren();
+
+    return;
+  }
+
+  // Evaluate password
+  const { strength, met, score } =
+    evaluatePassword(password);
+
+  // Display strength
+  result.textContent =
+    `Password Strength: ${strength} (${score}/5 criteria met)`;
+
+  result.className = "";
+
+  result.classList.add(
+    `strength-${strength.toLowerCase()}`
+  );
 
   // Update checklist
-  for (const c of CRITERIA) {
-    setCriterionState(criteriaEls[c.key], met[c.key]);
+  for (const criterion of CRITERIA) {
+
+    setCriterionState(
+      criteriaEls[criterion.key],
+      met[criterion.key]
+    );
+  }
+
+  // Display GIF for strong passwords
+  gifContainer.replaceChildren();
+
+  if (strength === "Strong") {
+
+    const gif = document.createElement("img");
+
+    gif.src = "Images/arnold schwarzenegger flexing.gif";
+    gif.alt = "Strong password celebration";
+    gif.width = 120;
+    gif.height = 120;
+
+    gifContainer.appendChild(gif);
   }
 }
 
-// Button click (kept for your original UX)
-checkBtn.addEventListener("click", updateUI);
+// Check button / form submission
+passwordForm.addEventListener("submit", function(event) {
 
-// Live feedback while typing
-passwordInput.addEventListener("input", updateUI);
+  event.preventDefault();
 
-// Initialize on load
-updateUI();
+  updateUI();
+});
+
+// Show / hide password
+togglePassword.addEventListener("click", function() {
+
+  const isHidden = passwordInput.type === "password";
+
+  passwordInput.type = isHidden ? "text" : "password";
+
+  togglePassword.textContent =
+    isHidden ? "Hide" : "Show";
+});
+
+// Clear button
+clearBtn.addEventListener("click", function() {
+
+  passwordInput.value = "";
+
+  result.textContent = "";
+  result.className = "";
+
+  gifContainer.replaceChildren();
+
+  resetChecklist();
+
+  passwordInput.type = "password";
+  togglePassword.textContent = "Show";
+
+  passwordInput.focus();
+});
+
+// Initial state
+resetChecklist();
