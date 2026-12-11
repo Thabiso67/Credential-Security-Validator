@@ -3,33 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A client-side password strength checker that evaluates basic password security requirements.">
   <title>Credential Security Validator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Credential Security Validator</h1>
 
-  <div class="card">
-    <label class="sr-only" for="password">Password</label>
-    <input type="password" id="password" placeholder="Enter your password" autocomplete="new-password" />
-    <button id="checkBtn" type="button">Check Strength</button>
+  <main class="container">
+    <h1>Credential Security Validator</h1>
+    <p class="subtitle">Check the strength of your password.</p>
 
-    <p id="result" aria-live="polite"></p>
+    <div class="card">
 
-    <div class="criteria" aria-label="Strong password requirements">
-      <h2>Strong password checklist</h2>
-      <ul>
-        <li id="c-length"><span class="status" aria-hidden="true">○</span><span class="text">At least 8 characters</span></li>
-        <li id="c-upper"><span class="status" aria-hidden="true">○</span><span class="text">Contains an uppercase letter (A–Z)</span></li>
-        <li id="c-lower"><span class="status" aria-hidden="true">○</span><span class="text">Contains a lowercase letter (a–z)</span></li>
-        <li id="c-number"><span class="status" aria-hidden="true">○</span><span class="text">Contains a number (0–9)</span></li>
-        <li id="c-special"><span class="status" aria-hidden="true">○</span><span class="text">Contains a special character (e.g., !@#$)</span></li>
-      </ul>
+      <form id="passwordForm">
+        <label for="password">Enter your password</label>
+
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="new-password"
+            spellcheck="false"
+          >
+          <button type="button" id="togglePassword" class="toggle-btn">
+            Show
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="checkBtn" class="check-btn">
+            Check Strength
+          </button>
+
+          <button type="button" id="clearBtn" class="clear-btn">
+            Clear
+          </button>
+        </div>
+      </form>
+
+      <p id="result" aria-live="polite"></p>
+
+      <div class="criteria">
+        <h2>Password requirements</h2>
+
+        <ul>
+          <li id="c-length">
+            <span class="status" aria-hidden="true">○</span>
+            <span class="text">At least 12 characters</span>
+          </li>
+
+          <li id="c-upper">
+            <span class="status" aria-hidden="true">○</span>
+            <span class="text">Contains an uppercase letter (A–Z)</span>
+          </li>
+
+          <li id="c-lower">
+            <span class="status" aria-hidden="true">○</span>
+            <span class="text">Contains a lowercase letter (a–z)</span>
+          </li>
+
+          <li id="c-number">
+            <span class="status" aria-hidden="true">○</span>
+            <span class="text">Contains a number (0–9)</span>
+          </li>
+
+          <li id="c-special">
+            <span class="status" aria-hidden="true">○</span>
+            <span class="text">Contains a special character</span>
+          </li>
+        </ul>
+      </div>
+
+      <div id="gifContainer" class="gif" aria-hidden="true"></div>
+
+      <p class="privacy-notice">
+        Your password is evaluated locally in your browser.
+        It is not stored or transmitted by this application.
+      </p>
+
     </div>
-
-    <div id="gifContainer" class="gif" aria-hidden="true"></div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
 </html>
+
